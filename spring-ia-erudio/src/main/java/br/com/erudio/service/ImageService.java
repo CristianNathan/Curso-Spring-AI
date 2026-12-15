@@ -1,45 +1,43 @@
-    package br.com.erudio.service;
+package br.com.erudio.service;
 
-    import org.springframework.ai.image.ImagePrompt;
-    import org.springframework.ai.image.ImageResponse;
-    import org.springframework.ai.openai.OpenAiImageModel;
-    import org.springframework.ai.openai.OpenAiImageOptions;
-    import org.springframework.stereotype.Service;
+import org.springframework.ai.image.ImagePrompt;
+import org.springframework.ai.image.ImageResponse;
+import org.springframework.ai.openai.OpenAiImageModel;
+import org.springframework.ai.openai.OpenAiImageOptions;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
 
-    @Service
-    public class ImageService {
-        private final OpenAiImageModel imageModel;
+@Service
+public class ImageService {
 
-        public ImageService(OpenAiImageModel imageModel) {
-            this.imageModel = imageModel;
-        }
-        public ImageResponse generateImage(String prompt,
-                                           String quality,
-                                           Integer n,
-                                           Integer height,
-                                           Integer width){
-            //ImageResponse imagemResponse = imagemModel.call(new ImagePrompt(prompt));
-            ImageResponse imageResponse = imageModel.call(
-                    new ImagePrompt(prompt,
-                            OpenAiImageOptions.builder()
-                                    .quality(quality)
-                                    .n(n)
-                                    .height(height)
-                                    .width(width).build())
+    private final OpenAiImageModel imageModel;
+    private final String model;
 
-            );
-            return imageResponse;
-
-            /**
-                 ImageResponse imageResponse = imageModel.call(
-                        new ImagePrompt("A light cream colored mini golden doodle",
-                                OpenAiImageOptions.builder()
-                                        .quality("hd")
-                                        .n(4)
-                                        .height(1024)
-                                        .width(1024).build())
-                        */
-
-
-        }
+    public ImageService(OpenAiImageModel imageModel,
+                        @Value("${spring.ai.openai.image.options.model:gpt-image-2}") String model) {
+        this.imageModel = imageModel;
+        this.model = model;
     }
+
+    public ImageResponse generateImage(String prompt, String quality,
+                                       Integer n, Integer height, Integer width) {
+
+        String q = quality == null ? "auto" : quality.toLowerCase();
+        q = switch (q) {
+            case "hd" -> "high";
+            case "standard" -> "medium";
+            case "low", "medium", "high", "auto" -> q;
+            default -> "auto";
+        };
+
+        OpenAiImageOptions options = OpenAiImageOptions.builder()
+                .model(model)
+                .quality(q)
+                .n(n == null ? 1 : n)
+                .height(height)
+                .width(width)
+                .build();
+
+        return imageModel.call(new ImagePrompt(prompt, options));
+    }
+}
