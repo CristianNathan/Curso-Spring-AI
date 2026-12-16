@@ -1,5 +1,9 @@
 import './App.css';
 import { useState } from 'react';
+import FalarComIa from './pages/chat/FalarComIa';
+import GerarReceitas from './pages/receitas/GerarReceitas';
+import GerarImagens from './pages/imagem/GerarImagens';
+
 
 function App() {
 
@@ -24,9 +28,9 @@ function App() {
         Gerar Imagens
         </button>
         <div>
-          {activeTab === 'ask-ai' && <h2>Fale com IA</h2>}
-          {activeTab === 'criar-receita' && <h2>Gerar Receitas</h2>}
-          {activeTab === 'gerador-imagem' && <h2>Gerar Imagens</h2>}
+          {activeTab === 'ask-ai' && <FalarComIa />}
+          {activeTab === 'criar-receita' && <GerarReceitas />}
+          {activeTab === 'gerador-imagem' && <GerarImagens />}
         </div>
     </div>
   );
