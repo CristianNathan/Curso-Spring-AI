@@ -11,12 +11,15 @@ function App() {
   return (
     <div className="App">
       <button 
+      className={activeTab === 'ask-ai' ? 'active' : ''}
       onClick={()=> handleTabChange('ask-ai')}>
         Fale com IA</button>
       <button 
+      className={activeTab === 'criar-receita' ? 'active' : ''}
       onClick={()=> handleTabChange('criar-receita')}>
         Gerar Receitas</button>
       <button 
+      className={activeTab === 'gerador-imagem' ? 'active' : ''}
       onClick={()=> handleTabChange('gerador-imagem')}>
         Gerar Imagens
         </button>
