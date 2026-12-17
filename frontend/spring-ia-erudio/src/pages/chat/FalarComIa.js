@@ -1,6 +1,7 @@
 import React from "react";
 import api from "../../services/api";
 import { useState } from "react";
+import ReactMarkdown from "react-markdown";
 
 function FalarComIa() {
 
@@ -33,7 +34,7 @@ function FalarComIa() {
       />
       <button onClick={askAI}>Falar com a IA</button>
       <div className="output">
-        <p>{chatResponse}</p>
+        <ReactMarkdown>{chatResponse}</ReactMarkdown>
       </div>
     </div>  
   );

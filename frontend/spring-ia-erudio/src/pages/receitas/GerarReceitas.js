@@ -1,5 +1,6 @@
 import React,{useState} from "react";
 import api from "../../services/api";
+import ReactMarkdown from "react-markdown";
 
 function GerarReceitas() {
   const[ingredientes, setIngredientes] = useState('');
@@ -49,7 +50,7 @@ function GerarReceitas() {
 
       <button onClick={criarReceita}>Gerar</button>
       <div className="output">
-        <p>{receitas}</p>
+        <ReactMarkdown>{receitas}</ReactMarkdown>
       </div>
     </div>
   );
