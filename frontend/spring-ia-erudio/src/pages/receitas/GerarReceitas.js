@@ -8,7 +8,17 @@ function GerarReceitas() {
 
   const[receitas, setReceitas] = useState('');
 
-  const askAI = async () => {
+  const criarReceita = async () => {
+    try{
+          const response = await api.get(`criar-receita`,{
+            params:{ingredientes,culinaria,restricaoDieta}
+          })
+          const data = await response.data;
+          console.log(data);
+          setReceitas(data);
+      } catch (error) {
+        console.log("Erro ao criar receita:", error);
+      }
 
   }
 
@@ -37,7 +47,7 @@ function GerarReceitas() {
         placeholder="Insira a restrição de dieta"
       />
 
-      <button onClick={askAI}>Falar com a IA</button>
+      <button onClick={criarReceita}>Gerar</button>
       <div className="output">
         <p>{receitas}</p>
       </div>
